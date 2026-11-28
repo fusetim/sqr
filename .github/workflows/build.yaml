@@ -20,10 +20,13 @@ jobs:
         with:
           node-version: lts/*
           cache: 'npm'
+          cache-dependency-path: sqrlib/package-lock.json
       - name: Install dependencies
-        run: cd sqrweb && npm ci
+        run: npm ci
+        working-directory: sqrlib
       - name: Build
-        run: cd sqrweb && npm run build
+        run: npm run build
+        working-directory: sqrlib
       - name: Run tests
-        run: cd sqrweb && npm run test
-  cancel-in-progress: true
+        run: npm run test
+        working-directory: sqrlib

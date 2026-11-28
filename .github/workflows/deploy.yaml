@@ -35,10 +35,13 @@ jobs:
         with:
           node-version: lts/*
           cache: 'npm'
+          cache-dependency-path: sqrweb/package-lock.json
       - name: Install dependencies
-        run: cd sqrweb && npm ci
+        working-directory: sqrweb
+        run: npm ci
       - name: Build
-        run: cd sqrweb && npm run build
+        working-directory: sqrweb
+        run: npm run build
       - name: Setup Pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6
       - name: Upload artifact
