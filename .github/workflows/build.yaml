@@ -1,0 +1,29 @@
+# Build the project and run tests on push or pull request events targeting the main branch
+name: Build and Test
+
+on:
+  # Runs on pushes targeting the default branch
+  push:
+    branches: ['main']
+
+  # Allows you to run this workflow manually from the Actions tab
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Set up Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: lts/*
+          cache: 'npm'
+      - name: Install dependencies
+        run: cd sqrweb && npm ci
+      - name: Build
+        run: cd sqrweb && npm run build
+      - name: Run tests
+        run: cd sqrweb && npm run test
+  cancel-in-progress: true
