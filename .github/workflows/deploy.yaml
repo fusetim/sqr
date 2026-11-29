@@ -30,16 +30,28 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - name: Set up Node
+      - name: sqrlib - Set up Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: lts/*
+          cache: 'npm'
+          cache-dependency-path: sqrlib/package-lock.json
+      - name: sqrlib - Install dependencies
+        working-directory: sqrlib
+        run: npm ci
+      - name: sqrlib - Build
+        working-directory: sqrlib
+        run: npm run build
+      - name: sqrweb - Set up Node
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           node-version: lts/*
           cache: 'npm'
           cache-dependency-path: sqrweb/package-lock.json
-      - name: Install dependencies
+      - name: sqrweb - Install dependencies
         working-directory: sqrweb
         run: npm ci
-      - name: Build
+      - name: sqrweb - Build
         working-directory: sqrweb
         run: npm run build
       - name: Setup Pages
