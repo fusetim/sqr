@@ -1,5 +1,5 @@
 import { Title } from '@solidjs/meta';
-import { createMemo, createSignal, onSettled } from "solid-js";
+import { createEffect, createMemo, createSignal, onSettled } from "solid-js";
 import { generateQRCode } from 'sqrlib';
 
 function drawToCanvas(qrCode: any, canvas: HTMLCanvasElement) {
@@ -28,7 +28,7 @@ function drawToCanvas(qrCode: any, canvas: HTMLCanvasElement) {
 }
 
 export default function Home() {
-  const [version, setVersion] = createSignal(1);
+  const [version, setVersion] = createSignal(7);
   const text = "Hello there! Welcome to sqr-web, QR gen.";
   const qrCode = createMemo(() => generateQRCode(text.slice(0, version()), { errorCorrectionLevel: 'M' }));
   let canvas!: HTMLCanvasElement;
@@ -41,9 +41,14 @@ export default function Home() {
     // Setup Slider
     slider.addEventListener('input', () => {
       setVersion(parseInt(slider.value));
-      drawToCanvas(qrCode(), canvas);
     });
   });
+
+  // Redraw QR Code whenever the version changes
+  createEffect(
+    () => qrCode(),
+    (value) => drawToCanvas(value, canvas),
+  );
 
   return (
     <main>
@@ -53,7 +58,7 @@ export default function Home() {
       <p>
         <strong>sqr</strong> is currently under construction!
       </p>
-      <input type="range" min="1" max="40" value="7" ref={slider} />
+      <input type="range" min="1" max="40" value="7" ref={slider} /> <p>Version: {version()}</p>
       <p>
         In the meantime, you might want to take a look at <a
           href="https://v2.solidjs.com/"
