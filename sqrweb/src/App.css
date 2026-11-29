@@ -38,6 +38,7 @@ main {
   animation: logo-spin infinite 20s linear;
   height: 24vmin;
   pointer-events: none;
+  margin-bottom: 1rem;
 }
 
 .increment {

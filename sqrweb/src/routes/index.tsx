@@ -1,15 +1,59 @@
 import { Title } from '@solidjs/meta';
-import logo from '../logo.svg';
+import { createMemo, createSignal, onSettled } from "solid-js";
+import { generateQRCode } from 'sqrlib';
+
+function drawToCanvas(qrCode: any, canvas: HTMLCanvasElement) {
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  const size = qrCode.size;
+  const scale = 10; // Scale factor for better visibility
+  canvas.width = size * scale;
+  canvas.height = size * scale;
+
+  console.log(`Drawing QR Code of size ${size}x${size} on canvas.`);
+
+  for (let i = 0; i < size*size; i++) {
+      const x = i % size;
+      const y = Math.floor(i / size);
+      ctx.fillStyle = qrCode.matrix[y*size + x] ? '#000000' : '#FFFFFF';
+      ctx.fillRect(x * scale, y * scale, scale, scale);
+      ctx.strokeStyle = '#CCCCCC'; // Light gray grid lines
+      ctx.strokeRect(x * scale, y * scale, scale, scale);
+  }
+
+  ctx.strokeStyle = '#000000';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(0, 0, canvas.width, canvas.height);
+}
 
 export default function Home() {
+  const [version, setVersion] = createSignal(1);
+  const text = "Hello there! Welcome to sqr-web, QR gen.";
+  const qrCode = createMemo(() => generateQRCode(text.slice(0, version()), { errorCorrectionLevel: 'M' }));
+  let canvas!: HTMLCanvasElement;
+  let slider!: HTMLInputElement;
+
+  onSettled(() => {
+    // Setup Canvas
+    drawToCanvas(qrCode(), canvas);
+
+    // Setup Slider
+    slider.addEventListener('input', () => {
+      setVersion(parseInt(slider.value));
+      drawToCanvas(qrCode(), canvas);
+    });
+  });
+
   return (
     <main>
       <Title>sqr - 2D Code generator</Title>
-      <img src={logo} class="logo" alt="Solid logo" />
+      <canvas ref={canvas} id="qrCanvas" class="logo" />
       <h1>Hello there!</h1>
       <p>
         <strong>sqr</strong> is currently under construction!
       </p>
+      <input type="range" min="1" max="40" value="7" ref={slider} />
       <p>
         In the meantime, you might want to take a look at <a
           href="https://v2.solidjs.com/"

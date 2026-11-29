@@ -71,7 +71,7 @@ export type DataEncoding = 'numeric' | 'alphanumeric' | 'byte' | 'kanji';
  */
 export function generate(data: string, options?: Options): QRCode {
     // For the purpose of this example, we will return a dummy QR Code with a fixed size and matrix.
-    const version = 7;
+    const version = Math.max(1, Math.min(40, data.length)); // Dummy version calculation based on data length
     const size = versionToSize(version);
     let matrix : PixelData[] = new Array(size * size).fill(PixelData.Unset);
     putPositionPatterns(matrix, size);

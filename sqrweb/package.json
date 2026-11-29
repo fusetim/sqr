@@ -1,7 +1,7 @@
 {
-  "name": "example-basic",
-  "version": "0.0.0",
-  "description": "",
+  "name": "sqrweb",
+  "version": "0.0.1",
+  "description": "A web application for generating QR codes.",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -29,6 +29,7 @@
     "@solidjs/meta": "^2.0.0",
     "@solidjs/router": "^2.0.0",
     "@solidjs/web": "^2.0.0",
-    "solid-js": "^2.0.0"
+    "solid-js": "^2.0.0",
+    "sqrlib": "file:../sqrlib"
   }
 }
