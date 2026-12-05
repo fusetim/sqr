@@ -1,6 +1,18 @@
 import { Title } from '@solidjs/meta';
 import { createEffect, createMemo, createSignal, onSettled } from "solid-js";
-import { generateQRCode } from 'sqrlib';
+import { generateQRCode, PixelData } from 'sqrlib';
+
+const pixelPalette = [
+  '#FFFFFF', // Light pixel
+  '#000000', // Dark pixel
+  '#ffafaf', // Light pattern pixel
+  '#a60000', // Dark pattern pixel
+  '#ff8fff', // Light format pixel
+  '#800080', // Dark format pixel
+  '#776dff', // Light version pixel
+  '#0d00c2', // Dark version pixel
+  '#cccccc'  // Unset pixel (gray)
+];
 
 function drawToCanvas(qrCode: any, canvas: HTMLCanvasElement) {
   const ctx = canvas.getContext('2d');
@@ -16,10 +28,8 @@ function drawToCanvas(qrCode: any, canvas: HTMLCanvasElement) {
   for (let i = 0; i < size*size; i++) {
       const x = i % size;
       const y = Math.floor(i / size);
-      ctx.fillStyle = qrCode.matrix[y*size + x] ? '#000000' : '#FFFFFF';
+      ctx.fillStyle = pixelPalette[qrCode.matrix[i] as number] || '#FF00FF'; // Fallback to magenta for unexpected values
       ctx.fillRect(x * scale, y * scale, scale, scale);
-      ctx.strokeStyle = '#CCCCCC'; // Light gray grid lines
-      ctx.strokeRect(x * scale, y * scale, scale, scale);
   }
 
   ctx.strokeStyle = '#000000';
@@ -30,7 +40,7 @@ function drawToCanvas(qrCode: any, canvas: HTMLCanvasElement) {
 export default function Home() {
   const [version, setVersion] = createSignal(7);
   const text = "Hello there! Welcome to sqr-web, QR gen.";
-  const qrCode = createMemo(() => generateQRCode(text.slice(0, version()), { errorCorrectionLevel: 'M' }));
+  const qrCode = createMemo(() => generateQRCode(text.slice(0, version()), { errorCorrectionLevel: 'M', binary: false }));
   let canvas!: HTMLCanvasElement;
   let slider!: HTMLInputElement;
 

@@ -1,4 +1,4 @@
-export { generateQRCode, type QRCode } from './qrcode';
+export { generateQRCode, type QRCode, PixelData } from './qrcode';
 
 export function fn() {
   return 'Hello, tsdown!'

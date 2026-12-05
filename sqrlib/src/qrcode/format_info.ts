@@ -26,7 +26,7 @@ export function putFormatInfo(matrix: PixelData[], size: number, info: FormatInf
         if (i < 6) {
             matrix[coordinateToIndex(8, i, size)] = pix; // Vertical part
         } else if (i === 6) {
-            matrix[coordinateToIndex(8, i - 1, size)] = pix; // Vertical part after timing pattern
+            matrix[coordinateToIndex(8, i + 1, size)] = pix; // Vertical part after timing pattern
         } else if (i < 9) {
             matrix[coordinateToIndex(15 - i, 8, size)] = pix; // Horizontal part
         } else {

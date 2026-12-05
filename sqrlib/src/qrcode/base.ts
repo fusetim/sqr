@@ -11,7 +11,7 @@ export interface QRCode {
      * The matrix is stored in row-major order, where each boolean represents a pixel.
      * The value `true` represents a dark pixel, and `false` represents a light pixel.
      */
-    matrix: boolean[];
+    matrix: boolean[] | PixelData[];
 }
 
 /** Pixel data helper

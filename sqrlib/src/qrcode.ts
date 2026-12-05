@@ -3,7 +3,7 @@ import { putFormatInfo } from "./qrcode/format_info";
 import { putPositionPatterns, putAlignmentPattern, putTimingPatterns } from "./qrcode/pattern";
 import { putVersionInfo } from "./qrcode/version_info";
 
-export { type QRCode } from "./qrcode/base";
+export { type QRCode, PixelData } from "./qrcode/base";
 
 /**
  * Generates a QR Code from the given data and options.
@@ -13,6 +13,9 @@ export { type QRCode } from "./qrcode/base";
  */
 export function generateQRCode(data: string, options?: {
     errorCorrectionLevel?: ErrorCorrectionLevel;
+    // If true (or absent), the QR code will be generated in binary format (false and true) 
+    // otherwise, it will be generated in PixelData format for debugging purposes.
+    binary?: boolean; 
 }): QRCode {
     // For the purpose of this example, we will return a dummy QR Code with a fixed size and matrix.
     const version = Math.max(1, Math.min(40, data.length)); // Dummy version calculation based on data length
@@ -32,7 +35,7 @@ export function generateQRCode(data: string, options?: {
         putVersionInfo(matrix, version);
     }
 
-    const finalMatrix = matrix.map(pixel => pixel % 2 === 1 ? true : false);
+    const finalMatrix = options?.binary === false ? matrix : matrix.map(pixel => pixel % 2 === 1 ? true : false);
     return {
         size: size,
         matrix: finalMatrix
