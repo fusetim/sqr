@@ -88,3 +88,25 @@ export function polynomialRemoveLeadingZeros(poly: Polynomial): Polynomial {
     }
     return poly.slice(0, lastNonZeroIndex + 1);
 }
+
+export function polynomialToString(poly: Polynomial): string {
+    if (poly.length === 0 || (poly.length === 1 && poly[0] === 0)) {
+        return "0";
+    }
+    const terms: string[] = [];
+    for (let i = poly.length - 1; i >= 0; i--) {
+        const coeff = poly[i];
+        if (coeff !== 0) {
+            let term = "";
+            if (i === 0) {
+                term = `${coeff}`;
+            } else if (i === 1) {
+                term = coeff === 1 ? "x" : `${coeff}x`;
+            } else {
+                term = coeff === 1 ? `x^${i}` : `${coeff}x^${i}`;
+            }
+            terms.push(term);
+        }
+    }
+    return terms.join(" + ");
+}

@@ -29,6 +29,6 @@ export function toBits(data: number, one: any = true, zero: any = false): any[] 
  * @param zero - The value to use for a bit set to 0 (default: false).
  * @returns The number represented by the boolean array.
  */
-export function bitsToNumber(bits: any[], one: any = true, zero: any = false): number {
-    return bits.reduce((acc, bit) => (acc << 1) | (bit === one ? 1 : 0), 0);
+export function bitsToNumber(bits: any[], zero: any = false): number {
+    return bits.reduce((acc, bit) => (acc << 1) | (bit !== zero ? 1 : 0), 0);
 }

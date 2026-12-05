@@ -13,7 +13,8 @@ const ENCODED_ECL: { [key in ErrorCorrectionLevel]: number } = {
 
 export function encodeFormatInfo(info: FormatInfo): number {
     const formatBits = (ENCODED_ECL[info.ecl] << 3) | (info.maskPattern & 0b111);
-    return bchEncode(formatBits) ^ FORMAT_INFO_MASK_PATTERN;
+    const encoded = bchEncode(formatBits);
+    return encoded ^ FORMAT_INFO_MASK_PATTERN;
 }
 
 export function putFormatInfo(matrix: PixelData[], size: number, info: FormatInfo): void {

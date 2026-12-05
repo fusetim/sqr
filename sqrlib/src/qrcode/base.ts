@@ -24,7 +24,9 @@ export enum PixelData {
     PatternOne = 3,
     FormatZero = 4,
     FormatOne = 5,
-    Unset = 4
+    VersionZero = 6,
+    VersionOne = 7,
+    Unset = 8
 }
 
 /** The error correction level of the QR Code, which determines the amount of error correction that can be applied to the QR Code.
