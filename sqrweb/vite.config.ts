@@ -1,6 +1,7 @@
 import { fileRoutes } from 'filesystem-routing/vite';
 import { defineConfig } from 'vitest/config';
 import solid from '@solidjs/vite-plugin';
+import { prerender } from "prerender-crawler/vite";
 
 export default defineConfig({
   // Turnkey client mode: no index.html and no mount file — the plugin generates
@@ -9,8 +10,9 @@ export default defineConfig({
   plugins: [
     // `extensions` makes @solidjs/vite-plugin also compile the `?pick=` route
     // modules the fileRoutes plugin emits (their ids end in a query string).
-    solid({ start: true, extensions: ['.jsx', '.tsx'], diagnostics: true }), // add `ssr: true` for streaming SSR
+    solid({ start: true, ssr: true, extensions: ['.jsx', '.tsx'], diagnostics: false, solid: { sourceNames: true } }), // add `ssr: true` for streaming SSR
     fileRoutes({ types: true }),
+    prerender({ mode: "static" }),
   ],
   server: {
     port: 3000,
@@ -26,5 +28,6 @@ export default defineConfig({
   build: {
     target: 'esnext',
     assetsInlineLimit: 0,
+    sourcemap: true,
   },
 });
