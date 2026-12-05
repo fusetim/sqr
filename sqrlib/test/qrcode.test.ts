@@ -4,7 +4,7 @@ import { saveQRCode_pbm } from './utils/visual'
 import { getSavePath } from './utils/disk'
 
 test('generateQRCode should generate a QR code', () => {
-  const data = 'Hello, QR Code!';
+  const data = 'Hello!';
   const options = { datatype: 'text', errorCorrectionLevel: 'M' };
   const qrCode = generateQRCode(data, options);
 

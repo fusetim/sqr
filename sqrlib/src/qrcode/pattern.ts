@@ -1,4 +1,5 @@
 import { PixelData, versionToSize } from "./base";
+import { coordinateToIndex } from "./utils";
 
 export function putPositionPatterns(matrix: PixelData[], size: number): void {
     const finderSize = 7;
@@ -13,15 +14,15 @@ export function putPositionPatterns(matrix: PixelData[], size: number): void {
     // We also need to account for the 1-pixel white border around the finder patterns, so we will place them in a 9x9 area.
     const pattern: string = "000000000\n011111110\n010000010\n010111010\n010111010\n010111010\n010000010\n011111110\n000000000";
     for (const pos of positions) {
-        for (let y = 0; y < finderSize+2; y++) {
-            for (let x = 0; x < finderSize+2; x++) {
+        for (let y = 0; y < finderSize + 2; y++) {
+            for (let x = 0; x < finderSize + 2; x++) {
                 const mx = pos.x + x - 1;
                 const my = pos.y + y - 1;
                 if (mx < 0 || mx >= size || my < 0 || my >= size) {
                     continue; // Skip out-of-bounds positions
                 }
                 const pixelValue = pattern[y * (finderSize + 2 + 1) + x]; // +1 for the newline character
-                matrix[my* size + mx] = pixelValue === '1' ? PixelData.PatternOne : PixelData.PatternZero;
+                matrix[coordinateToIndex(mx, my, size)] = pixelValue === '1' ? PixelData.PatternOne : PixelData.PatternZero;
             }
         }
     }
@@ -30,7 +31,7 @@ export function putPositionPatterns(matrix: PixelData[], size: number): void {
 export function putAlignmentPattern(matrix: PixelData[], version: number): void {
     const pattern: string = "11111\n10001\n10101\n10001\n11111";
     const patternSize = 5;
-    
+
     const size = versionToSize(version);
     const locations = calcAlignmentPatternLocations(version);
     for (let i = 0; i < locations.length; i++) {
@@ -51,7 +52,7 @@ export function putAlignmentPattern(matrix: PixelData[], version: number): void 
                         continue; // Skip out-of-bounds positions
                     }
                     const pixelValue = pattern[k * (patternSize + 1) + l]; // +1 for the newline character
-                    matrix[my * size + mx] = pixelValue === '1' ? PixelData.PatternOne : PixelData.PatternZero;
+                    matrix[coordinateToIndex(mx, my, size)] = pixelValue === '1' ? PixelData.PatternOne : PixelData.PatternZero;
                 }
             }
         }
@@ -65,8 +66,8 @@ export function putTimingPatterns(matrix: PixelData[], size: number): void {
     // and the rest alternate between dark and light (1, 0, 1, 0, ...).
     for (let i = 8; i < size - 8; i++) {
         const value = (i % 2 === 0) ? PixelData.PatternOne : PixelData.PatternZero;
-        matrix[6 * size + i] = value; // Horizontal timing pattern
-        matrix[i * size + 6] = value; // Vertical timing pattern
+        matrix[coordinateToIndex(6, i, size)] = value; // Horizontal timing pattern
+        matrix[coordinateToIndex(i, 6, size)] = value; // Vertical timing pattern
     }
 }
 

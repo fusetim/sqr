@@ -1,4 +1,5 @@
 import { ErrorCorrectionLevel, PixelData, QRCode, versionToSize } from "./qrcode/base";
+import { putFormatInfo } from "./qrcode/format_info";
 import { putPositionPatterns, putAlignmentPattern, putTimingPatterns } from "./qrcode/pattern";
 
 export { type QRCode } from "./qrcode/base";
@@ -19,6 +20,11 @@ export function generateQRCode(data: string, options?: {
     putPositionPatterns(matrix, size);
     putAlignmentPattern(matrix, version);
     putTimingPatterns(matrix, size);
+    const formatInfo = {
+        ecl: options?.errorCorrectionLevel || 'M',
+        maskPattern: 0 // Dummy mask pattern for this example
+    };
+    putFormatInfo(matrix, size, formatInfo);
 
     const finalMatrix = matrix.map(pixel => pixel % 2 === 1 ? true : false);
     return {

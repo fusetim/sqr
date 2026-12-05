@@ -5,13 +5,13 @@ import { calcAlignmentPatternLocations } from "./pattern";
  * The size of the matrix is determined by the version of the QR Code.
  */
 export interface QRCode {
-  /** The size of the QR Code, meaning the width/height in pixels of the QR Code matrix. */
-  size: number;
-  /** The matrix of the QR Code, represented as a 1D array of booleans.
-   * The matrix is stored in row-major order, where each boolean represents a pixel.
-   * The value `true` represents a dark pixel, and `false` represents a light pixel.
-   */
-  matrix: boolean[];
+    /** The size of the QR Code, meaning the width/height in pixels of the QR Code matrix. */
+    size: number;
+    /** The matrix of the QR Code, represented as a 1D array of booleans.
+     * The matrix is stored in row-major order, where each boolean represents a pixel.
+     * The value `true` represents a dark pixel, and `false` represents a light pixel.
+     */
+    matrix: boolean[];
 }
 
 /** Pixel data helper
@@ -22,6 +22,8 @@ export enum PixelData {
     DataOne = 1,
     PatternZero = 2,
     PatternOne = 3,
+    FormatZero = 4,
+    FormatOne = 5,
     Unset = 4
 }
 
@@ -34,21 +36,26 @@ export enum PixelData {
  */
 export type ErrorCorrectionLevel = 'L' | 'M' | 'Q' | 'H';
 
-/** The version information of the QR Code, which includes the version number and the error correction level.
- * @param version - The actual QRCode version number, which can be used to determine the size of the QR Code matrix.
- * @param ecl - The error correction level of the QR Code, which determines the amount of error correction that
- *              can be applied to the QR Code.
+/**
+ * The format information of the QR Code, which includes the error correction level and the mask pattern.
  */
-export interface VersionInfo {
-    /** The actual QRCode version number, which can be used to determine the size of the QR Code matrix.
-     * The size of the QR Code matrix can be calculated as (version * 4) + 17.
-     * Accepted version numbers are from 1 to 40, inclusive.
-     */
-    version: number;
-    /** The error correction level of the QR Code, which determines the amount of error correction 
-     * that can be applied to the QR Code.
-     */
+export interface FormatInfo {
+    /** The error correction level of the QR Code, which determines the amount of error correction that can be applied to the QR Code. */
     ecl: ErrorCorrectionLevel;
+    /** The mask pattern of the QR Code, which determines how the data is masked in the QR Code matrix. */
+    maskPattern: number;
+}
+
+/**
+ * The version and format information of the QR Code, which includes the version number and the format information.
+ * The version number determines the size of the QR Code matrix, and the format information includes the error correction level and the mask pattern.
+ * This interface is used to represent the version and format information of a QR Code.
+ */
+export interface VersionAndFormatInfo {
+    /** The version of the QR Code, which determines the size of the QR Code matrix. */
+    version: number;
+    /** The format information of the QR Code, which includes the error correction level and the mask pattern. */
+    formatInfo: FormatInfo;
 }
 
 /** The data encoding mode of the QR Code, which determines how the data is encoded in the QR Code.
@@ -84,7 +91,7 @@ export function calcFunctionPatternModules(version: number): number {
     const ap_by_row = calcAlignmentPatternLocations(version).length;
     const ap_count = version === 1 ? 0 : ap_by_row ** 2 - 3;
     let alignmentPatterns = ap_count * (5 * 5);
-    
+
     // Remove the overlap of alignment patterns with finder patterns (if any).
     if (ap_by_row > 2) {
         alignmentPatterns -= 2 * 5 * (ap_by_row - 2)

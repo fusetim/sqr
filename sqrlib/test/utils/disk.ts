@@ -1,4 +1,4 @@
-import fs  from 'fs';
+import fs from 'fs';
 import path from 'path';
 
 const testOutputDir = path.join(__dirname, '../../dist/test');
