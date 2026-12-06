@@ -127,7 +127,7 @@ export function calcDataModules(version: number): number {
     return totalModules - functionPatternModules - versionModules;
 }
 
-const dataModulesPerVersion: { [version: number]: number } = {};
+export const dataModulesPerVersion: { [version: number]: number } = {};
 for (let version = 1; version <= 40; version++) {
     dataModulesPerVersion[version] = calcDataModules(version);
 }
